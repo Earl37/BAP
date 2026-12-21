@@ -1,6 +1,6 @@
 # Agile methodology
 
-This page sets out how the Cash Analytics and Treasury (CAT) project applies agile delivery. It is taken from Section 4 of the 6802 Business Analytics Project Report.
+This page sets out how the Cash Analytics and Treasury (CAT) project applies agile delivery. It is taken from Section 4 of the Business Analytics Project Report.
 
 ## Approach
 
