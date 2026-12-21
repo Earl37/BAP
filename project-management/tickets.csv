@@ -1,0 +1,34 @@
+id,title,epic,sprint,deliverable,path
+CAT-01,"Create repo with 6801 structure, branch protection, Git Flow",Foundations,1,D10,/ .github/
+CAT-02,CI workflow: lint and pytest on every PR,Foundations,1,D10,.github/workflows/ci.yml
+CAT-03,Data access agreement and data dictionary v0,Data,1,D2,docs/data_dictionary.md
+CAT-04,Azure base resources as code,Foundations,1,D6,infra/terraform/
+CAT-05,Nightly ingest DAG for branch and ATM data,Data,2,D2,pipelines/airflow_dags/
+CAT-06,Validation and anonymisation step,Data,2,D2,src/data/
+CAT-07,DVC remote on Azure Data Lake,Data,2,D2,dvc.yaml
+CAT-08,Exploratory analysis of cash demand,Diagnosis,3,D1,notebooks/01_exploration.ipynb
+CAT-09,Forecast error diagnosis vs. digital payment share,Diagnosis,3,D1,notebooks/02_accuracy_diagnosis.ipynb
+CAT-10,Diagnosis report and KPI baseline for Treasury,Diagnosis,3,D1,reports/
+CAT-11,Calendar and behaviour features,Forecasting,4,D3,src/features/
+CAT-12,"Seasonal naive, ETS and ARIMA baselines",Forecasting,4,D3,src/models/forecasting/
+CAT-13,"Rolling-origin backtest harness (MAE, RMSE, MAPE)",Forecasting,4,D3,src/models/forecasting/ tests/
+CAT-14,Gradient boosting and clustered global models,Forecasting,5,D3,src/models/forecasting/
+CAT-15,MLflow tracking and model registry,Forecasting,5,D3,models/
+CAT-16,Forecasting model card v1,Responsible AI,5,D9,reports/model_cards/
+CAT-17,Cash order optimiser with shortage-risk limit,Optimisation,6,D4,src/optimisation/
+CAT-18,Reserve and LCR checks and alerts,Compliance,6,D5,config/regulatory_rules.yaml src/compliance/
+CAT-19,Alerts and what-if scenarios,Optimisation,7,D4,src/decision_support/
+CAT-20,Forecast and recommendation API,Deployment,7,D6,src/api/
+CAT-21,Docker image and deploy to AKS,Deployment,7,D6,Dockerfile .github/workflows/cd.yml deploy/k8s/
+CAT-22,"Fairness tests (four-fifths rule, error parity)",Responsible AI,8,D9,src/fairness/
+CAT-23,SHAP explanations in API and dashboards,Responsible AI,8,D9,src/fairness/ src/api/
+CAT-24,Treasury and branch dashboards,Dashboards,8,D7,dashboards/
+CAT-25,"Pilot in 3 branches (urban, semi-urban, rural) alongside current method",Rollout,9,D10,reports/
+CAT-26,Drift monitoring and retraining trigger,Forecasting,9,D3,pipelines/airflow_dags/ src/models/
+CAT-27,Customer segmentation model,Segmentation,10,D8,notebooks/03_segmentation.ipynb src/models/segmentation/
+CAT-28,Marketing dashboard and segment profiles,Segmentation,10,D7,dashboards/
+CAT-29,Compliance and executive dashboards,Dashboards,11,D7,dashboards/
+CAT-30,Model validation and fairness audit report,Responsible AI,11,D9,reports/
+CAT-31,User guides for each role,Rollout,11,D10,docs/
+CAT-32,Release v1.0.0 to all branches,Rollout,12,D10,CHANGELOG.md
+CAT-33,Profitability impact estimate and write-up,Rollout,12,D1,reports/
