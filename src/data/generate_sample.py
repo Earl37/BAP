@@ -99,7 +99,7 @@ def make_customers(branches: pd.DataFrame, n: int, rng) -> pd.DataFrame:
     return pd.DataFrame({
         "customer_id": [f"C{100000 + i}" for i in range(n)],
         "full_name": names,
-        "national_id": [f"C{g}{i:012d}" for i, g in zip(range(n), gender)],
+        "national_id": [f"C{g}{i:012d}" for i, g in zip(range(n), gender, strict=True)],
         "phone": [f"+25670{i:07d}" for i in range(n)],
         "email": [f"{name.lower().replace(' ', '.')}{i}@example.com" for i, name in enumerate(names)],
         "home_address": [f"Plot {i % 90 + 1}, Example Road" for i in range(n)],

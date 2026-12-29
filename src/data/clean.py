@@ -52,6 +52,11 @@ def standardise(raw: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def _distance(value: float, level: float) -> float:
+    """How far a figure is from its usual level, as a ratio."""
+    return abs(np.log((max(value, 0) + 1) / (level + 1)))
+
+
 def repair_row(row: pd.Series, usual: dict, tolerance: float) -> tuple[pd.Series, str]:
     """Use the cash identity (opening + deposits + deliveries - withdrawals = closing) to fix one row."""
     signs = {"opening_balance_ugx": 1, "deposits_ugx": 1, "replenishment_ugx": 1,
@@ -78,8 +83,7 @@ def repair_row(row: pd.Series, usual: dict, tolerance: float) -> tuple[pd.Series
         level = usual.get(column)
         if value < 0 or not level or pd.isna(level):
             continue
-        distance = lambda x: abs(np.log((max(x, 0) + 1) / (level + 1)))  # noqa: E731
-        gain = distance(row[column]) - distance(value)
+        gain = _distance(row[column], level) - _distance(value, level)
         if gain > best_gain:
             best, best_gain, fixed = column, gain, value
     if best is None:
@@ -165,7 +169,7 @@ def clean_calendar(raw: pd.DataFrame, start, end, payday_start: int, payday_end:
     begin, finish = parse_dates(raw["start_date"]), parse_dates(raw["end_date"])
     days = pd.DataFrame({"business_date": pd.date_range(start, end)})
     days["is_holiday"], days["is_school_fees"], days["event_name"] = False, False, ""
-    for a, b, kind, name in zip(begin, finish, raw["event_type"], raw["event_name"]):
+    for a, b, kind, name in zip(begin, finish, raw["event_type"], raw["event_name"], strict=True):
         inside = days["business_date"].between(a, b)
         days.loc[inside, "is_school_fees" if kind == "school_fees" else "is_holiday"] = True
         if kind != "school_fees":

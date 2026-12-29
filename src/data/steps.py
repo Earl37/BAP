@@ -165,7 +165,8 @@ def publish(ctx: RunContext) -> None:
         store.path("segment_cash_behaviour").unlink(missing_ok=True)   # never leave an older table looking current
     else:
         segments = store.read("segment_candidate")
-        ctx.store("publish", "svc_transform", "approved_marketing").write("segment_cash_behaviour", segments, ["segment_candidate"], "published after bias check or Compliance sign-off")
+        ctx.store("publish", "svc_transform", "approved_marketing").write("segment_cash_behaviour", segments, ["segment_candidate"],
+                                                                      "published after bias check or Compliance sign-off")
         tables["segment_cash_behaviour"] = segments
     build_warehouse(ROOT / ctx.params["paths"]["warehouse"], tables)
     ctx.save_report("publication.json", {"published": {k: len(v) for k, v in tables.items()},
