@@ -1,9 +1,9 @@
-data/
-logs/
+/data/
+/logs/
 *.duckdb
 __pycache__/
 .pytest_cache/
 .ruff_cache/
 .venv/
 .env
-reports/runs/
+/reports/runs/
