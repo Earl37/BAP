@@ -1,0 +1,9 @@
+.git
+.github
+data
+gx
+docs
+reports
+tests
+**/__pycache__
+.env

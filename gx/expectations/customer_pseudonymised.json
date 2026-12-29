@@ -1,0 +1,73 @@
+{
+  "expectations": [
+    {
+      "id": "1c7d95b1-5ab1-47c9-9a8b-aeba877e5968",
+      "kwargs": {
+        "column_set": [
+          "txn_id",
+          "customer_key",
+          "gender",
+          "age_band",
+          "branch_id",
+          "date",
+          "channel",
+          "amount",
+          "narration"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_columns_to_match_set"
+    },
+    {
+      "id": "299f5aaa-196b-4b28-bb75-85241eab53d5",
+      "kwargs": {
+        "column": "customer_key",
+        "regex": "^[0-9a-f]{64}$"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "id": "d3c366ad-30de-4c30-a863-98332a7826a4",
+      "kwargs": {
+        "column": "narration",
+        "regex": "\\d{6,}"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_match_regex"
+    },
+    {
+      "id": "bc5e900b-942f-44b6-a793-43ad6e2e1cda",
+      "kwargs": {
+        "column": "age_band",
+        "value_set": [
+          "18-29",
+          "30-44",
+          "45-59",
+          "60+"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "c6acab37-9c3d-4841-ad6d-01d8235f20cd",
+      "kwargs": {
+        "column": "txn_id"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_unique"
+    }
+  ],
+  "id": "14c8e3ce-cc86-4f0d-ba6a-1b92d9f2e121",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "customer_pseudonymised",
+  "notes": null
+}

@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "139511dd-cec8-4abf-bdfc-a5044f833e5a",
+      "name": "gold_branch_cash_daily"
+    },
+    "batch_definition": {
+      "id": "0324c1b7-7932-4866-94ec-5223cfe40002",
+      "name": "full_table"
+    },
+    "datasource": {
+      "id": "a2e39068-693b-4c80-86ee-85e0a1a6e46c",
+      "name": "gold_branch_cash_daily"
+    }
+  },
+  "id": "8bd5ff45-12d0-425d-814e-c378793c4ab2",
+  "name": "gold_branch_cash_daily",
+  "suite": {
+    "id": "c6c00881-844e-4892-a110-6ee17b8a2328",
+    "name": "gold_branch_cash_daily"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "suites": [
+    {
+      "suite": "raw_cash_flows",
+      "success": false,
+      "checks": [
+        {
+          "check": "expect_column_values_to_match_regex",
+          "column": "branch_id",
+          "passed": false,
+          "unexpected": 2479
+        },
+        {
+          "check": "expect_column_values_to_match_regex",
+          "column": "date",
+          "passed": false,
+          "unexpected": 3968
+        },
+        {
+          "check": "expect_compound_columns_to_be_unique",
+          "column": "table",
+          "passed": false,
+          "unexpected": 2076
+        },
+        {
+          "check": "expect_column_values_to_not_be_null",
+          "column": "withdrawals",
+          "passed": false,
+          "unexpected": 976
+        },
+        {
+          "check": "expect_column_values_to_be_between",
+          "column": "withdrawals",
+          "passed": false,
+          "unexpected": 559
+        },
+        {
+          "check": "expect_column_values_to_be_in_set",
+          "column": "point_type",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_values_to_be_between",
+          "column": "closing_balance",
+          "passed": true,
+          "unexpected": 0
+        }
+      ]
+    },
+    {
+      "suite": "customer_pseudonymised",
+      "success": true,
+      "checks": [
+        {
+          "check": "expect_table_columns_to_match_set",
+          "column": "table",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_values_to_match_regex",
+          "column": "customer_key",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_values_to_not_match_regex",
+          "column": "narration",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_values_to_be_in_set",
+          "column": "age_band",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_values_to_be_unique",
+          "column": "txn_id",
+          "passed": true,
+          "unexpected": 0
+        }
+      ]
+    },
+    {
+      "suite": "gold_branch_cash_daily",
+      "success": true,
+      "checks": [
+        {
+          "check": "expect_compound_columns_to_be_unique",
+          "column": "table",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_unique_value_count_to_be_between",
+          "column": "branch_id",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_values_to_match_regex",
+          "column": "branch_id",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_values_to_not_be_null",
+          "column": "withdrawals",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_values_to_be_between",
+          "column": "withdrawals",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_values_to_not_be_null",
+          "column": "deposits",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_values_to_not_be_null",
+          "column": "net_demand_lag7",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_values_to_not_be_null",
+          "column": "net_demand_avg28",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_values_to_not_be_null",
+          "column": "mm_cash_out",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_values_to_not_be_null",
+          "column": "digital_share",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_values_to_be_between",
+          "column": "digital_share",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_values_to_be_between",
+          "column": "closing_balance",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_values_to_be_in_set",
+          "column": "area_type",
+          "passed": true,
+          "unexpected": 0
+        },
+        {
+          "check": "expect_column_mean_to_be_between",
+          "column": "is_estimated",
+          "passed": true,
+          "unexpected": 0
+        }
+      ]
+    }
+  ],
+  "blocked": []
+}

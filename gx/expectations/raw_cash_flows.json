@@ -1,0 +1,86 @@
+{
+  "expectations": [
+    {
+      "id": "9456d8d7-9f97-48bc-9051-5573d2806b3f",
+      "kwargs": {
+        "column": "branch_id",
+        "regex": "^BR-\\d{3}$"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "id": "f025d278-1dff-45fb-8fe9-e5e3fc940386",
+      "kwargs": {
+        "column": "date",
+        "regex": "^\\d{4}-\\d{2}-\\d{2}$"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "id": "ad6d49ff-1eeb-4de5-8242-37a8926047a8",
+      "kwargs": {
+        "column_list": [
+          "branch_id",
+          "point_type",
+          "date"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_compound_columns_to_be_unique"
+    },
+    {
+      "id": "33be09fc-27b0-4aaa-89f7-870628499a37",
+      "kwargs": {
+        "column": "withdrawals"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "d959dfa4-b35e-488a-8459-dc24fd35e69f",
+      "kwargs": {
+        "column": "withdrawals",
+        "max_value": 1000000.0,
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "cab47389-189d-483e-8b26-e7bc99e78fc2",
+      "kwargs": {
+        "column": "point_type",
+        "value_set": [
+          "BRANCH",
+          "ATM"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "1bad28b1-2b6a-4353-ab94-79d7d388b381",
+      "kwargs": {
+        "column": "closing_balance",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    }
+  ],
+  "id": "5398cacd-70f3-46af-94bf-aa7ef4e7f5ef",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "raw_cash_flows",
+  "notes": null
+}

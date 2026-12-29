@@ -1,0 +1,153 @@
+{
+  "expectations": [
+    {
+      "id": "e9be0b4e-76b4-464b-ac22-71137a4ee574",
+      "kwargs": {
+        "column_list": [
+          "branch_id",
+          "date"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_compound_columns_to_be_unique"
+    },
+    {
+      "id": "cbb1ed74-2e17-4d37-ac88-30073d63b837",
+      "kwargs": {
+        "column": "branch_id",
+        "max_value": 40,
+        "min_value": 40
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_unique_value_count_to_be_between"
+    },
+    {
+      "id": "6bdcd838-0781-42fb-89ab-c21ef012ca38",
+      "kwargs": {
+        "column": "withdrawals"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "0683a878-5591-4b23-811b-b2e2dba7f462",
+      "kwargs": {
+        "column": "deposits"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "27e3cde4-ad28-4c21-85f9-a27c136293ef",
+      "kwargs": {
+        "column": "net_demand_lag7"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "995c18bc-699e-4c90-a2bd-9d2a5c295b31",
+      "kwargs": {
+        "column": "net_demand_avg28"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "2aa92289-298e-4092-be46-e7539fb6a0ed",
+      "kwargs": {
+        "column": "mm_cash_out"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "50dba162-270f-43de-abe1-7a09d7f55ff8",
+      "kwargs": {
+        "column": "digital_share"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "c5592766-34b0-4b31-bff8-71f79725ae3c",
+      "kwargs": {
+        "column": "withdrawals",
+        "max_value": 1000000.0,
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "60dc3519-9f7e-4189-8770-9e887fe55a81",
+      "kwargs": {
+        "column": "closing_balance",
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "94fdb585-e9b4-49b6-925f-759ef85ba89e",
+      "kwargs": {
+        "column": "digital_share",
+        "max_value": 1.0,
+        "min_value": 0.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "9a0d961d-6926-4667-8aeb-80faec7a9a3c",
+      "kwargs": {
+        "column": "area_type",
+        "value_set": [
+          "urban",
+          "semi_urban",
+          "rural"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_set"
+    },
+    {
+      "id": "e875ea03-1af1-47a4-bd22-133ade03b6ba",
+      "kwargs": {
+        "column": "branch_id",
+        "regex": "^BR-\\d{3}$"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "id": "5c44a979-7f69-454c-816d-f79598f76dd8",
+      "kwargs": {
+        "column": "is_estimated",
+        "max_value": 0.1
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_mean_to_be_between"
+    }
+  ],
+  "id": "c6c00881-844e-4892-a110-6ee17b8a2328",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "gold_branch_cash_daily",
+  "notes": null
+}

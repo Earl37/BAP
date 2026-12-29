@@ -2,6 +2,45 @@
 
 Business analytics project for bank cash demand forecasting, cash order optimisation and regulatory compliance.
 
+## Data pipeline
+
+Turns raw branch, ATM, mobile money and customer feeds into one validated table per branch per day, which feeds the Power BI dashboards and the forecasting work. All data here is synthetic.
+
+```
+sources -> ingest (PII removed) -> clean -> transform -> integrate -> validate (gate) -> bias check -> publish
+```
+
+![Airflow run of the nightly DAG](docs/images/airflow-dag-run.png)
+
+| Part | Where |
+|---|---|
+| Airflow DAG | [pipelines/airflow_dags/cat_nightly_pipeline.py](pipelines/airflow_dags/cat_nightly_pipeline.py) |
+| Pipeline stages | [src/data/stages.py](src/data/stages.py) |
+| Great Expectations suites | [src/data/validation.py](src/data/validation.py), [screenshots](docs/images) |
+| Bias detection suite | [src/fairness/bias_suite.py](src/fairness/bias_suite.py) |
+| Anonymisation | [src/data/anonymise.py](src/data/anonymise.py) |
+| Access control, audit log, retention | [src/governance](src/governance), [config](config) |
+| Data dictionary | [docs/data_dictionary.md](docs/data_dictionary.md) |
+| Ethics, privacy and governance | [docs/ethics_privacy_governance.md](docs/ethics_privacy_governance.md) |
+
+### Run it
+
+```bash
+cp .env.example .env                       # then set CAT_HASH_KEY
+docker compose run --rm pipeline           # one full run on synthetic data
+```
+
+Without Docker (Python 3.13):
+
+```bash
+pip install -r requirements-dev.txt
+export CAT_HASH_KEY=any-string-of-16-or-more
+python -m src.pipeline all --generate
+pytest
+```
+
+For the scheduler, run `docker compose run --rm --entrypoint /opt/cat-venv/bin/python airflow -m src.pipeline generate` once to create the synthetic feeds, then `docker compose up airflow` and open http://localhost:8080. The sign-in details are printed in the log.
+
 ## Project management
 
 - **Agile methodology:** [docs/agile-methodology.md](docs/agile-methodology.md) sets out the Scrum approach, sprints, feedback loops, how the plan adapts, the Definition of Done, the sprint plan and the full product backlog.

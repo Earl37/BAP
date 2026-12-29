@@ -1,0 +1,29 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: "requirements*.txt"}
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest -q
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run the pipeline image
+        run: |
+          docker build --target pipeline -t cat-pipeline .
+          docker run --rm -e CAT_HASH_KEY=ci-throwaway-key-000 cat-pipeline
+      - name: Build the Airflow image and run the DAG
+        run: |
+          docker build --target airflow -t cat-airflow .
+          docker run --rm -e CAT_HASH_KEY=ci-throwaway-key-000 --entrypoint bash cat-airflow -o pipefail -c \
+            "cd /opt/cat && /opt/cat-venv/bin/python -m src.pipeline generate && airflow db migrate >/dev/null 2>&1 && airflow dags test cat_nightly_pipeline 2>&1 | tail -30"

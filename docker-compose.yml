@@ -1,0 +1,17 @@
+# docker compose run --rm pipeline      one full run on synthetic data
+# docker compose up airflow             Airflow at http://localhost:8080
+x-env: &env
+  CAT_HASH_KEY: ${CAT_HASH_KEY:?set CAT_HASH_KEY in .env (16+ characters)}
+services:
+  pipeline:
+    build: {context: ., target: pipeline}
+    environment: *env
+    volumes: ["pipeline-data:/opt/cat/data"]
+  airflow:
+    build: {context: ., target: airflow}
+    environment: *env
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["airflow-data:/opt/cat/data"]
+volumes:
+  pipeline-data:
+  airflow-data:

@@ -1,0 +1,11 @@
+# Least-privilege access by role and data zone (M12: RBAC, SSO, all access logged).
+# datasets use zone/name; * matches any name in the zone.
+roles:
+  pipeline_service: {read: ["raw/*", "bronze/*", "silver/*", "gold/*"], write: ["bronze/*", "silver/*", "gold/*"]}
+  data_analyst:     {read: ["silver/*", "gold/*"], write: []}
+  treasury:         {read: ["gold/*"], write: []}
+  branch_manager:   {read: ["gold/*"], write: [], row_filter: branch_id}
+  marketing:        {read: ["silver/customer_behaviour_monthly"], write: []}
+  compliance:       {read: ["silver/*", "gold/*"], write: []}
+  internal_audit:   {read: ["silver/*", "gold/*"], write: []}
+allowed_purposes: [cash_forecasting, cash_optimisation, regulatory_compliance, approved_marketing]
