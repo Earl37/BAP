@@ -10,10 +10,10 @@ import os
 
 os.environ.setdefault("GX_ANALYTICS_ENABLED", "false")
 
-import great_expectations as gx  # noqa: E402
-import great_expectations.expectations as gxe  # noqa: E402
+import great_expectations as gx
+import great_expectations.expectations as gxe
 
-from src.governance.store import ROOT, Store, load_config  # noqa: E402
+from src.governance.store import ROOT, Store, load_config
 
 FLOW_NUM = ["deposits", "withdrawals", "replenishment", "closing_balance"]
 
@@ -65,7 +65,7 @@ def _run(context, name, df, expectations):
         name=name, validation_definitions=[vd], result_format="SUMMARY",
         actions=[gx.checkpoint.UpdateDataDocsAction(name="docs")]))
     res = cp.run(batch_parameters={"dataframe": df})
-    r = list(res.run_results.values())[0]
+    r = next(iter(res.run_results.values()))
     checks = [{"check": x.expectation_config.type,
                "column": x.expectation_config.kwargs.get("column", "table"),
                "passed": bool(x.success),
