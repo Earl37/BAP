@@ -1,19 +1,18 @@
-"""Remove personal data at the ingestion gate, before anything is stored downstream.
+"""Remove or disguise identifiers at the ingestion gate, before anything is stored downstream.
 
 A keyed hash is pseudonymisation, not full anonymisation: whoever holds the key could re-link
-records. The outputs that leave the pipeline are branch aggregates with small groups suppressed.
+records. Only grouped figures, with small groups hidden, leave the silver zone.
 """
 from __future__ import annotations
 
 import hashlib
 import hmac
 import os
-import re
 
 import pandas as pd
 
-DROP = ["full_name", "phone", "national_id", "account_no"]
-PHONE = re.compile(r"\+?\d[\d\s-]{7,}\d")
+# The planning workbook has no customer identifiers. If a future extract has them, they are dropped.
+CUSTOMER_PII = ["Customer Name", "Phone", "National ID", "Account No"]
 
 
 def _key() -> bytes:
@@ -23,18 +22,22 @@ def _key() -> bytes:
     return key.encode()
 
 
-def anonymise_transactions(df: pd.DataFrame) -> pd.DataFrame:
+def _hash(values: pd.Series, prefix: str) -> pd.Series:
     key = _key()
-    out = df.drop(columns=DROP)
-    ids = {c: hmac.new(key, c.encode(), hashlib.sha256).hexdigest() for c in out["customer_id"].unique()}
-    out["customer_key"] = out.pop("customer_id").map(ids)
-    ts = pd.to_datetime(out.pop("txn_ts"))
-    age = (ts - pd.to_datetime(out.pop("date_of_birth"))).dt.days / 365.25
-    out["age_band"] = pd.cut(age, [0, 30, 45, 60, 200], right=False,
-                             labels=["18-29", "30-44", "45-59", "60+"]).astype(str)
-    out["date"] = ts.dt.normalize()
-    out["narration"] = out["narration"].str.replace(PHONE, "[REDACTED]", regex=True)
-    return out
+    codes = {v: prefix + hmac.new(key, str(v).encode(), hashlib.sha256).hexdigest()[:16] for v in values.unique()}
+    return values.map(codes)
+
+
+def anonymise_transactions(df: pd.DataFrame) -> pd.DataFrame:
+    """Transaction and teller IDs are hashed, clock time becomes part of day, ATM machine IDs stay."""
+    out = df.drop(columns=[c for c in CUSTOMER_PII if c in df])
+    out["Txn ID"] = _hash(out["Txn ID"].astype(str), "T-")
+    terminal = out["Teller / ATM ID"].astype(str)
+    is_atm = terminal.str.startswith("ATM")
+    out["Teller / ATM ID"] = terminal.where(is_atm, _hash(terminal, "S-"))
+    hour = out["Time"].astype(str).str[:2].astype(int)
+    out["Time"] = pd.cut(hour, [-1, 11, 16, 23], labels=["morning", "afternoon", "evening"]).astype(str)
+    return out.rename(columns={"Time": "Part of Day"})
 
 
 def suppress_small_groups(df: pd.DataFrame, count_col: str, value_cols: list[str], k: int) -> pd.DataFrame:

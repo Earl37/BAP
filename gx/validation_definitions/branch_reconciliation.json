@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "068a29a6-c377-4b6c-b881-158c7f1dd839",
+      "name": "branch_reconciliation"
+    },
+    "batch_definition": {
+      "id": "ca5c1712-6b19-4fc6-bee2-cd291ffab5d2",
+      "name": "full_table"
+    },
+    "datasource": {
+      "id": "58ddbba1-c61f-4437-9bda-d302a33d2a81",
+      "name": "branch_reconciliation"
+    }
+  },
+  "id": "490a6a98-2a98-493a-87a4-77ad3019c469",
+  "name": "branch_reconciliation",
+  "suite": {
+    "id": "1fbc18f0-eb2a-4e7c-b8a2-ce1749fb1108",
+    "name": "branch_reconciliation"
+  }
+}

@@ -1,6 +1,6 @@
 # PROPOSED periods. M12 says retention follows bank policy, so Compliance must confirm these.
 zones:
-  raw:    {days: 30,   owner: IT Department,  reason: holds direct identifiers; keep only for re-runs}
+  raw:    {days: 30,   owner: IT Department,  reason: source workbook; may hold identifiers}
   bronze: {days: 90,   owner: Data Analysts,  reason: pseudonymised copy for debugging}
   silver: {days: 1095, owner: Data Analysts,  reason: three years of history for seasonality}
   gold:   {days: 2555, owner: Treasury,       reason: seven years of branch aggregates; no personal data}

@@ -6,13 +6,13 @@
       "type": "update_data_docs"
     }
   ],
-  "id": "7d05edae-4874-4213-9f9c-b6b36faa9852",
-  "name": "customer_pseudonymised",
+  "id": "322c7236-f3e6-4abf-9683-24f92f52ac3d",
+  "name": "transactions_pseudonymised",
   "result_format": "SUMMARY",
   "validation_definitions": [
     {
-      "id": "1bad3fad-4364-46b7-967b-46cc2ba23064",
-      "name": "customer_pseudonymised"
+      "id": "0629288b-63bd-4489-a69b-7cf188de5cc1",
+      "name": "transactions_pseudonymised"
     }
   ]
 }

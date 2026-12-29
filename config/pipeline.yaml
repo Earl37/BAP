@@ -1,20 +1,15 @@
-# Pipeline settings. All data is synthetic until D1/D2 in the RAID log are cleared.
-seed: 6440
-history: {start: "2023-01-01", end: "2025-12-31"}
-branches: {urban: 18, semi_urban: 12, rural: 10}
-customers_extract: 4000
-transactions_extract: 200000
+# Pipeline settings for the branch cash planning workbook (UGX).
+workbook: branch_cash_planning.xlsx   # place it in data/raw/
+seed: 6440                            # demo workbook only
 cleaning:
-  outlier_multiple: 10        # value > 10x the cash point's weekday median is suspect
-  identity_tolerance: 1.0     # currency units allowed in the balance check
-  impute_weeks: 4             # same weekday, previous 4 weeks
+  balance_tolerance: 2000             # the workbook rounds to UGX 1,000 per line
+  impute_weeks: 4                     # same weekday, previous 4 weeks
+reconciliation:
+  max_gap_pct: 2.0                    # daily sheet vs Monthly Data, per branch
 privacy:
-  min_group_size: 10          # M12: segments have at least [10] customers
+  min_group_size: 10                  # M12: groups have at least [10] members
 kpi:
-  completeness_target: 0.98   # M12 Table 2
+  completeness_target: 0.98           # M12 Table 2
+  max_shortage_rate: 0.01             # M12 Table 1: cash-out branch-days below 1%
 bias:
-  ratio_threshold: 0.80       # four-fifths rule, also M12 rural/urban target
-  # Illustrative reference shares. Replace with the bank's customer register.
-  reference:
-    gender: {F: 0.50, M: 0.50}
-    age_band: {"18-29": 0.34, "30-44": 0.36, "45-59": 0.20, "60+": 0.10}
+  ratio_threshold: 0.80               # four-fifths rule, also the M12 availability target

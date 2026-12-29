@@ -11,8 +11,10 @@ import yaml
 from src.governance.audit import AuditLog
 
 ROOT = Path(__file__).resolve().parents[2]
-RAW_FORMATS = {"cash_flows": "csv", "customer_transactions": "csv", "branch_register": "csv",
-               "mobile_money": "jsonl", "calendar": "json"}
+# Raw data is one Excel workbook: dataset name -> (sheet, header row counted from 0).
+SHEETS = {"monthly_data": ("Monthly Data", 0), "daily_cash_position": ("Daily Cash Position", 0),
+          "transactions": ("Individual Transactions", 11), "transfers": ("Interbranch Transfers", 0),
+          "regulatory_limits": ("Regulatory Limits", 0)}
 
 
 def load_config(name: str) -> dict:
@@ -40,27 +42,25 @@ class Store:
 
     def path(self, dataset: str) -> Path:
         zone, name = dataset.split("/")
-        ext = RAW_FORMATS[name] if zone == "raw" else "parquet"
-        return self.root / zone / f"{name}.{ext}"
+        if zone == "raw":
+            return self.root / zone / load_config("pipeline")["workbook"]
+        return self.root / zone / f"{name}.parquet"
 
-    def read(self, dataset: str, branch_id: str | None = None) -> pd.DataFrame:
+    def read(self, dataset: str, branch: str | None = None) -> pd.DataFrame:
         self._authorise("read", dataset)
-        needs_branch = self.policy["roles"][self.role].get("row_filter") == "branch_id"
-        if needs_branch and not branch_id:
+        needs_branch = self.policy["roles"][self.role].get("row_filter") == "branch"
+        if needs_branch and not branch:
             self.audit.record(role=self.role, action="READ", dataset=dataset, purpose=self.purpose,
-                              status="DENIED", detail="branch_id required")
+                              status="DENIED", detail="branch required")
             raise PermissionError("branch managers must name their branch")
         p = self.path(dataset)
-        if p.suffix == ".csv":
-            df = pd.read_csv(p, dtype={"branch_id": str, "date": str})
-        elif p.suffix == ".jsonl":
-            df = pd.read_json(p, lines=True, convert_dates=False)
-        elif p.suffix == ".json":
-            df = pd.read_json(p, convert_dates=False)
+        if p.suffix == ".xlsx":
+            sheet, header = SHEETS[dataset.split("/")[1]]
+            df = pd.read_excel(p, sheet_name=sheet, header=header)
         else:
             df = pd.read_parquet(p)
         if needs_branch:
-            df = df[df["branch_id"] == branch_id]
+            df = df[df["branch"] == branch]
         self.audit.record(role=self.role, action="READ", dataset=dataset, purpose=self.purpose,
                           rows=len(df))
         return df

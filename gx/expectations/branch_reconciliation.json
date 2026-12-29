@@ -1,0 +1,61 @@
+{
+  "expectations": [
+    {
+      "id": "d44c1da3-6260-4e70-8c5a-702787852c0f",
+      "kwargs": {
+        "value": 15
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_row_count_to_equal"
+    },
+    {
+      "id": "7cf5f412-c520-4fb2-9d7e-02074957161c",
+      "kwargs": {
+        "column": "completeness",
+        "min_value": 0.98
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "54161872-f181-412c-af9d-1d73950314ab",
+      "kwargs": {
+        "column": "outflow_gap_pct",
+        "max_value": 2.0,
+        "min_value": -2.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "8ac68a35-6f0b-4e25-9ce4-7740edfe1cb5",
+      "kwargs": {
+        "column": "inflow_gap_pct",
+        "max_value": 2.0,
+        "min_value": -2.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    },
+    {
+      "id": "97d1bed6-5ef4-4888-ad8e-c757df6b94c5",
+      "kwargs": {
+        "column": "shortage_rate",
+        "max_value": 0.01
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    }
+  ],
+  "id": "1fbc18f0-eb2a-4e7c-b8a2-ce1749fb1108",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "branch_reconciliation",
+  "notes": null
+}

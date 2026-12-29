@@ -1,34 +1,35 @@
 # Data dictionary (CAT-03)
 
-M12 names four data sources. The branch register is reference data that joins them. Everything in this repository is synthetic, and amounts are in local currency units.
+The source is one Excel workbook, saved as `data/raw/branch_cash_planning.xlsx`. It is simulated and illustrative. Amounts are in Uganda shillings (UGX).
 
 ## Sources
 
-| Source | What it holds | Format | Frequency | Rows in demo | Owner |
-|---|---|---|---|---|---|
-| `cash_flows` | Branch and ATM deposits, withdrawals, replenishments, closing balance | CSV | Nightly | 80,916 | Operations |
-| `calendar` | Public holidays, festivals, paydays, school-fee periods | JSON | Yearly, updated when dates change | 1,096 | Treasury |
-| `customer_transactions` | Customer transaction behaviour, with identifiers | CSV | Nightly | 200,000 | IT Department (raw), Data Analysts (after ingestion) |
-| `mobile_money` | Mobile money cash-in and cash-out by branch area | JSON lines | Daily | 43,422 | Data Analysts |
-| `branch_register` | Region, urban/semi-urban/rural, customers served | CSV | When a branch changes | 40 | Operations |
+| Dataset | Sheet | What it holds | Frequency | M12 source |
+|---|---|---|---|---|
+| `monthly_data` | Monthly Data | Counter and ATM deposits and withdrawals per branch, count and value | Monthly | Branch and ATM cash flows |
+| `daily_cash_position` | Daily Cash Position | Opening cash, top-ups, inflows, outflows, transfers, closing cash, status | Daily | Branch and ATM cash flows; mobile money (super-agent withdrawals) |
+| `transactions` | Individual Transactions | One row per transaction, one branch only | Per transaction | Customer transaction behaviour |
+| `transfers` | Interbranch Transfers | Emergency cash moved between branches, with distance | As needed | Branch and ATM cash flows |
+| `regulatory_limits` | Regulatory Limits | Cash caps and reporting threshold | On rule change | Reference |
 
-Formats, frequencies and owners are proposals until the data access agreement (RAID item D1) is signed.
+M12's calendar source (holidays, festivals, paydays) is not in the workbook, so event effects cannot be modelled from it yet.
 
-## Output: `gold.branch_cash_daily`
+## Outputs
 
-One row per branch per day, 42,600 rows. Power BI reads the view `gold.vw_dashboard_feed`.
+**`gold.branch_cash_daily`**, one row per branch per day. Power BI reads the view `gold.vw_dashboard_feed`.
 
-| Field | Meaning | Comes from |
-|---|---|---|
-| `branch_id`, `date` | Key | cash_flows |
-| `region`, `area_type` | Location; area type is used for fairness monitoring | branch_register |
-| `deposits`, `withdrawals`, `replenishment`, `closing_balance` | Branch counter plus ATM | cash_flows |
-| `net_demand` | Withdrawals minus deposits | derived |
-| `net_demand_lag7`, `net_demand_avg28` | Same day last week; mean of the previous 28 days | derived, past data only |
-| `cash_out` | A cash point ended the day at zero | derived |
-| `is_estimated` | At least one input was estimated because the feed was missing | cleaning |
-| `is_payday`, `is_public_holiday`, `is_festival`, `is_school_fees` | Demand drivers | calendar |
-| `mm_cash_in`, `mm_cash_out` | Mobile money in the branch area | mobile_money |
-| `digital_share` | Share of transactions on mobile or card, previous month, groups of 10+ only | customer_transactions, aggregated |
-| `digital_share_filled` | Share was missing or hidden, so the peer-area median was used | derived |
-| `day_of_week` | 0 is Monday | derived |
+| Field | Meaning |
+|---|---|
+| `branch`, `date` | Key |
+| `area_type` | Kampala or Upcountry |
+| `scenario`, `status` | Shortage, Surplus or Adequate; what happened that day |
+| `opening`, `replenishment`, `inflows`, `outflows`, `closing` | Cash movement |
+| `super_agent` | Part of outflows: bulk withdrawals by mobile money super agents |
+| `emergency_in`, `lent_out`, `transfers_in`, `n_transfers`, `avg_distance_km` | Emergency transfers |
+| `shortfall`, `shortage` | Cash short before transfers; whether the branch had to borrow |
+| `net_outflow`, `outflow_lag7`, `day_of_week` | Features; the lag is blank in the first week |
+| `days_of_cover` | Closing cash divided by the branch's average daily outflow |
+| `inflow_unreconciled` | Daily inflows differ from Monthly Data by more than 2% |
+| `fix`, `is_estimated` | Whether a value was reported, recovered or estimated |
+
+**`gold.branch_cash_monthly`**, one row per branch per month: the monthly sheet plus `total_outflow`, `total_inflow` and `net_flow`.

@@ -1,4 +1,4 @@
-# docker compose run --rm pipeline      one full run on synthetic data
+# docker compose run --rm pipeline      one full run on a demo workbook
 # docker compose up airflow             Airflow at http://localhost:8080
 x-env: &env
   CAT_HASH_KEY: ${CAT_HASH_KEY:?set CAT_HASH_KEY in .env (16+ characters)}

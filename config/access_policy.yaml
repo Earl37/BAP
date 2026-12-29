@@ -4,8 +4,8 @@ roles:
   pipeline_service: {read: ["raw/*", "bronze/*", "silver/*", "gold/*"], write: ["bronze/*", "silver/*", "gold/*"]}
   data_analyst:     {read: ["silver/*", "gold/*"], write: []}
   treasury:         {read: ["gold/*"], write: []}
-  branch_manager:   {read: ["gold/*"], write: [], row_filter: branch_id}
-  marketing:        {read: ["silver/customer_behaviour_monthly"], write: []}
+  branch_manager:   {read: ["gold/*"], write: [], row_filter: branch}
+  marketing:        {read: ["silver/transaction_groups"], write: []}
   compliance:       {read: ["silver/*", "gold/*"], write: []}
   internal_audit:   {read: ["silver/*", "gold/*"], write: []}
 allowed_purposes: [cash_forecasting, cash_optimisation, regulatory_compliance, approved_marketing]

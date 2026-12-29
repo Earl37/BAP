@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "39b3a09b-22a5-49da-a9ff-acb3ed4c3feb",
+      "name": "transactions_pseudonymised"
+    },
+    "batch_definition": {
+      "id": "a216d0e0-8b2e-4e45-95f2-8df1f40c8b13",
+      "name": "full_table"
+    },
+    "datasource": {
+      "id": "e271fdb2-ddf7-485d-98a5-3bd48abb17c0",
+      "name": "transactions_pseudonymised"
+    }
+  },
+  "id": "0629288b-63bd-4489-a69b-7cf188de5cc1",
+  "name": "transactions_pseudonymised",
+  "suite": {
+    "id": "78930d92-24f5-40a8-93f9-0b84e3bcaff0",
+    "name": "transactions_pseudonymised"
+  }
+}

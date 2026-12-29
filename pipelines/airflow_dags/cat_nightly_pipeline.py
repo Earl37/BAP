@@ -16,7 +16,7 @@ from airflow.sdk import DAG, TaskGroup
 HOME = os.getenv("CAT_HOME", "/opt/cat")
 PYTHON = os.getenv("CAT_PYTHON", "/opt/cat-venv/bin/python")
 log = logging.getLogger(__name__)
-SOURCES = ["cash_flows", "calendar", "customer_transactions", "mobile_money", "branch_register"]
+SOURCES = ["monthly_data", "daily_cash_position", "transactions", "transfers", "regulatory_limits"]
 
 
 def alert(context):
@@ -38,7 +38,7 @@ def stage(task_id: str, args: str | None = None, **kwargs) -> BashOperator:
 
 with DAG(
     dag_id="cat_nightly_pipeline",
-    description="Branch cash data: raw feeds to validated dashboard table",
+    description="Branch cash data: planning workbook to validated dashboard table",
     schedule="0 2 * * *",  # finishes well before branches open
     start_date=datetime(2026, 1, 1),
     catchup=False,
@@ -47,7 +47,7 @@ with DAG(
                   "execution_timeout": timedelta(minutes=30), "on_failure_callback": alert},
     tags=["CAT", "treasury"],
 ) as dag:
-    with TaskGroup("ingest", tooltip="Schema contract, checksum, PII removal") as ingest:
+    with TaskGroup("ingest", tooltip="Schema contract, checksum, IDs hashed") as ingest:
         for source in SOURCES:
             stage(source, f"ingest --source {source}")
 

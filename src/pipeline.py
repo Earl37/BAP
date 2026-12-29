@@ -1,7 +1,7 @@
 """Command line entry point. Airflow calls one stage at a time; `all` runs the lot.
 
     python -m src.pipeline all --generate
-    python -m src.pipeline ingest --source cash_flows
+    python -m src.pipeline ingest --source daily_cash_position
 """
 from __future__ import annotations
 
@@ -18,8 +18,8 @@ from src.governance.store import Store, load_config
 SOURCES = list(stages.CONTRACT)
 
 
-FORBIDDEN = [("marketing", "raw/customer_transactions"), ("branch_manager", "silver/cash_flows"),
-             ("data_analyst", "raw/customer_transactions")]
+FORBIDDEN = [("marketing", "raw/transactions"), ("branch_manager", "silver/daily_cash_position"),
+             ("data_analyst", "raw/transactions")]
 
 
 def access_test(store: Store) -> dict:
@@ -37,7 +37,7 @@ def access_test(store: Store) -> dict:
 def run_stage(store: Store, stage: str, source: str | None = None, apply: bool = False) -> dict:
     if stage == "generate":
         generate(load_config("pipeline"), store.root / "raw")
-        result = {"files": len(SOURCES)}
+        result = {"sheets": len(SOURCES)}
     elif stage == "ingest":
         result = {s: stages.ingest(store, s) for s in ([source] if source else SOURCES)}
     elif stage == "validate":
@@ -76,7 +76,7 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage", choices=["all", "generate", *ORDER])
     p.add_argument("--source", choices=SOURCES)
-    p.add_argument("--generate", action="store_true", help="make synthetic raw data first")
+    p.add_argument("--generate", action="store_true", help="make a demo workbook first")
     p.add_argument("--apply", action="store_true", help="retention: really delete")
     a = p.parse_args(argv)
     store = Store()

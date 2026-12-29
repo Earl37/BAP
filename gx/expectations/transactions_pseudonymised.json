@@ -1,0 +1,71 @@
+{
+  "expectations": [
+    {
+      "id": "7bfabf3c-b027-4072-ad49-5551843d1ce0",
+      "kwargs": {
+        "column_set": [
+          "Txn ID",
+          "Date",
+          "Part of Day",
+          "Branch",
+          "Channel",
+          "Mode",
+          "Type",
+          "Account Type",
+          "Teller / ATM ID",
+          "Amount (UGX)",
+          "Over UGX 20m report threshold?",
+          "Over BoU 2027 OTC cap?"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_table_columns_to_match_set"
+    },
+    {
+      "id": "529e3323-69fd-4cf3-9ec9-5df96fb65a16",
+      "kwargs": {
+        "column": "Txn ID",
+        "regex": "^T-[0-9a-f]{16}$"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "id": "612381d0-dc5d-43e3-bf24-3b4ceee59dc8",
+      "kwargs": {
+        "column": "Teller / ATM ID",
+        "regex": "^(?:S-[0-9a-f]{16}|ATM-.+)$"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_match_regex"
+    },
+    {
+      "id": "a0e976fb-9e70-4179-8bde-c1961ac2e26c",
+      "kwargs": {
+        "column": "Txn ID"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_unique"
+    },
+    {
+      "id": "158a8d24-eb9b-45b4-a25e-4177ecc71790",
+      "kwargs": {
+        "column": "Amount (UGX)",
+        "min_value": 1.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    }
+  ],
+  "id": "78930d92-24f5-40a8-93f9-0b84e3bcaff0",
+  "meta": {
+    "great_expectations_version": "1.25.0"
+  },
+  "name": "transactions_pseudonymised",
+  "notes": null
+}

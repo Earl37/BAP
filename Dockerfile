@@ -1,5 +1,5 @@
 # Two images from one file:
-#   docker build --target pipeline -t cat-pipeline .   run the pipeline once, no scheduler
+#   docker build --target pipeline -t cat-pipeline .   run once on a demo workbook, no scheduler
 #   docker build --target airflow  -t cat-airflow  .   the same code with the nightly Airflow DAG
 
 # ---- pipeline -----------------------------------------------------------------

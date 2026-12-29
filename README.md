@@ -4,10 +4,10 @@ Business analytics project for bank cash demand forecasting, cash order optimisa
 
 ## Data pipeline
 
-Turns raw branch, ATM, mobile money and customer feeds into one validated table per branch per day, which feeds the Power BI dashboards and the forecasting work. All data here is synthetic.
+Turns the branch cash planning workbook into one validated table per branch per day, which feeds the Power BI dashboards and the forecasting work. The workbook is illustrative and is not stored in this repository.
 
 ```
-sources -> ingest (PII removed) -> clean -> transform -> integrate -> validate (gate) -> bias check -> publish
+sources -> ingest (IDs hashed) -> clean -> transform -> integrate -> validate (gate) -> bias check -> publish
 ```
 
 ![Airflow run of the nightly DAG](docs/images/airflow-dag-run.png)
@@ -16,7 +16,7 @@ sources -> ingest (PII removed) -> clean -> transform -> integrate -> validate (
 |---|---|
 | Airflow DAG | [pipelines/airflow_dags/cat_nightly_pipeline.py](pipelines/airflow_dags/cat_nightly_pipeline.py) |
 | Pipeline stages | [src/data/stages.py](src/data/stages.py) |
-| Great Expectations suites | [src/data/validation.py](src/data/validation.py), [screenshots](docs/images) |
+| Great Expectations suites | [src/data/validation.py](src/data/validation.py), [gx/expectations](gx/expectations) |
 | Bias detection suite | [src/fairness/bias_suite.py](src/fairness/bias_suite.py) |
 | Anonymisation | [src/data/anonymise.py](src/data/anonymise.py) |
 | Access control, audit log, retention | [src/governance](src/governance), [config](config) |
@@ -25,21 +25,23 @@ sources -> ingest (PII removed) -> clean -> transform -> integrate -> validate (
 
 ### Run it
 
+Try it with the built-in demo workbook, which has planted faults:
+
 ```bash
 cp .env.example .env                       # then set CAT_HASH_KEY
-docker compose run --rm pipeline           # one full run on synthetic data
+docker compose run --rm pipeline
 ```
 
-Without Docker (Python 3.13):
+Run it on the real workbook with Python 3.13. Save the workbook as `data/raw/branch_cash_planning.xlsx` (the `data` folder is never committed):
 
 ```bash
 pip install -r requirements-dev.txt
 export CAT_HASH_KEY=any-string-of-16-or-more
-python -m src.pipeline all --generate
+python -m src.pipeline all                 # results in data/gold, checks in gx/uncommitted/data_docs
 pytest
 ```
 
-For the scheduler, run `docker compose run --rm --entrypoint /opt/cat-venv/bin/python airflow -m src.pipeline generate` once to create the synthetic feeds, then `docker compose up airflow` and open http://localhost:8080. The sign-in details are printed in the log.
+For the scheduler, run `docker compose run --rm --entrypoint /opt/cat-venv/bin/python airflow -m src.pipeline generate` once to create the demo workbook, then `docker compose up airflow` and open http://localhost:8080. The sign-in details are printed in the log.
 
 ## Project management
 
