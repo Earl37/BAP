@@ -1,0 +1,26 @@
+# Dataset registry: where each table lives, who owns it, and the zone that sets its access and retention.
+# {run} is the run date. "partitioned" datasets hold one file per arrival date.
+branches:            {zone: reference, path: config/reference/branches.csv, owner: Head of Operations}
+calendar:            {zone: reference, path: config/reference/calendar_uganda_2026.csv, owner: Head of Treasury}
+src_cash_flows:      {zone: source, path: data/external/source_systems/cash_flows, format: csv, partitioned: true, owner: Head of Operations}
+src_mobile_money:    {zone: source, path: data/external/source_systems/mobile_money, format: json, partitioned: true, owner: Head of Treasury}
+src_transactions:    {zone: source, path: data/external/source_systems/transactions, format: csv, partitioned: true, owner: Head of Marketing}
+src_customers:       {zone: source, path: data/external/source_systems/customers, format: csv, partitioned: true, owner: Head of Marketing}
+raw_cash_flows:      {zone: raw, path: data/raw/cash_flows, format: csv, partitioned: true, owner: Head of Operations}
+raw_mobile_money:    {zone: raw, path: data/raw/mobile_money, format: json, partitioned: true, owner: Head of Treasury}
+raw_transactions:    {zone: raw_pii, path: data/raw/transactions, format: csv, partitioned: true, owner: Head of Marketing}
+raw_customers:       {zone: raw_pii, path: data/raw/customers, format: csv, partitioned: true, owner: Head of Marketing}
+customers_pseudonymised:    {zone: pseudonymised, path: "data/interim/{run}/customers_pseudonymised.parquet", owner: Head of Marketing}
+transactions_pseudonymised: {zone: pseudonymised, path: data/interim/transactions_pseudonymised, format: parquet, partitioned: true, owner: Head of Marketing}
+fairness_demographics: {zone: fairness_restricted, path: "data/restricted/{run}/fairness_demographics.parquet", owner: Head of Compliance}
+clean_cash_flows:    {zone: interim, path: "data/interim/{run}/clean_cash_flows.parquet", owner: Head of Operations}
+quarantine_cash_flows: {zone: interim, path: "data/interim/{run}/quarantine_cash_flows.parquet", owner: Head of Operations}
+clean_calendar:      {zone: interim, path: "data/interim/{run}/clean_calendar.parquet", owner: Head of Treasury}
+clean_mobile_money:  {zone: interim, path: "data/interim/{run}/clean_mobile_money.parquet", owner: Head of Treasury}
+clean_transactions:  {zone: pseudonymised, path: "data/interim/{run}/clean_transactions.parquet", owner: Head of Marketing}
+feat_cash:           {zone: interim, path: "data/interim/{run}/feat_cash.parquet", owner: Head of Treasury}
+feat_digital:        {zone: interim, path: "data/interim/{run}/feat_digital.parquet", owner: Head of Marketing}
+segment_candidate:   {zone: interim, path: "data/interim/{run}/segment_candidate.parquet", owner: Head of Marketing}
+cash_position_candidate: {zone: interim, path: "data/interim/{run}/cash_position_candidate.parquet", owner: Head of Treasury}
+fact_cash_position_daily: {zone: curated, path: data/processed/fact_cash_position_daily.parquet, owner: Head of Treasury}
+segment_cash_behaviour:   {zone: curated, path: data/processed/segment_cash_behaviour.parquet, owner: Head of Marketing}

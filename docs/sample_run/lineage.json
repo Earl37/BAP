@@ -1,0 +1,186 @@
+{
+  "run_id": "manual__2026-12-29T15:02:29.898797+00:00",
+  "run_date": "2026-11-30",
+  "steps": [
+    {
+      "output": "raw_cash_flows",
+      "inputs": [
+        "src_cash_flows"
+      ],
+      "step": "ingest_cash_flows",
+      "change": "unchanged copy of new daily files",
+      "rows": null,
+      "sha256": "848a77096a45deefd41195ce419a3fe473e806fa4ff14dcea667b341083547a6"
+    },
+    {
+      "output": "raw_customers",
+      "inputs": [
+        "src_customers"
+      ],
+      "step": "ingest_customers",
+      "change": "unchanged copy of new daily files",
+      "rows": null,
+      "sha256": "64e14b08447d1df81cff7e2e62e195f3b591f7be67072413c28fc4e64a637514"
+    },
+    {
+      "output": "raw_transactions",
+      "inputs": [
+        "src_transactions"
+      ],
+      "step": "ingest_transactions",
+      "change": "unchanged copy of new daily files",
+      "rows": null,
+      "sha256": "9aeb4902893c8f6bd39f9e0a479669b8d34e3c21262efa2a32bf2c988c79ff0e"
+    },
+    {
+      "output": "raw_mobile_money",
+      "inputs": [
+        "src_mobile_money"
+      ],
+      "step": "ingest_mobile_money",
+      "change": "unchanged copy of new daily files",
+      "rows": null,
+      "sha256": "dd1d1d09ef3cd955a69a74684de7ea8cfd941cf41423a456563ec9891cd6a236"
+    },
+    {
+      "output": "customers_pseudonymised",
+      "inputs": [
+        "raw_customers"
+      ],
+      "step": "pseudonymise",
+      "change": "customer ID keyed-hashed; names, contacts, national ID, birth date and gender removed",
+      "rows": 3000,
+      "sha256": "5ed9fbb5292a67391273d377ce446ffa202c772830254d6b28d9be798070baea"
+    },
+    {
+      "output": "transactions_pseudonymised",
+      "inputs": [
+        "raw_transactions"
+      ],
+      "step": "pseudonymise",
+      "change": "customer ID keyed-hashed; account, phone and narration removed; time reduced to date",
+      "rows": 48384,
+      "sha256": "b7d743edd8e84065dbbd5b9fbba49ab2ce75daf4dbab295cf32d5d690be71d4e"
+    },
+    {
+      "output": "fairness_demographics",
+      "inputs": [
+        "raw_customers",
+        "branches"
+      ],
+      "step": "pseudonymise",
+      "change": "gender, age band and region only; no ID; 7 people removed for missing data or groups under 10",
+      "rows": 2993,
+      "sha256": "d6b986d69fa4417dcea21ae6135b91fa0cfda0e3621438127eae92de6f7528e1"
+    },
+    {
+      "output": "clean_mobile_money",
+      "inputs": [
+        "raw_mobile_money"
+      ],
+      "step": "clean_mobile_money",
+      "change": "text numbers parsed; missing days carried forward and flagged",
+      "rows": 1336,
+      "sha256": "96c1e0229535fac595e16f93e8f5a83fe4da8ba6e405f9a48386eac0d9a3bcf7"
+    },
+    {
+      "output": "clean_transactions",
+      "inputs": [
+        "transactions_pseudonymised"
+      ],
+      "step": "clean_transactions",
+      "change": "duplicates and unusable rows removed; blank channel marked unknown",
+      "rows": 47809,
+      "sha256": "d2063c445f2b3a8f99af366fa619bf847283ba7f3d1f2c03f0981c780d8a2c5c"
+    },
+    {
+      "output": "clean_cash_flows",
+      "inputs": [
+        "raw_cash_flows",
+        "branches",
+        "calendar"
+      ],
+      "step": "clean_cash_flows",
+      "change": "standardised, duplicates removed, gaps made visible, figures repaired from the cash balance identity",
+      "rows": 9743,
+      "sha256": "c62d3258f0d5a0e0e4cd3fea1c1d8b1cbdfb931cdad503eeda35bf330b7876d3"
+    },
+    {
+      "output": "quarantine_cash_flows",
+      "inputs": [
+        "raw_cash_flows"
+      ],
+      "step": "clean_cash_flows",
+      "change": "rows set aside for the data owner",
+      "rows": 6,
+      "sha256": "34f3df3f87bcc47d104ed1d573b15f0f7c9b2158e2d64669bb9ad9d23ec44503"
+    },
+    {
+      "output": "clean_calendar",
+      "inputs": [
+        "calendar"
+      ],
+      "step": "clean_calendar",
+      "change": "events expanded to one row per day; payday window added",
+      "rows": 364,
+      "sha256": "9b2603c8a5c758bbb2ffc0a53eec5d00c13fb7db718b76ae3576c245032817e1"
+    },
+    {
+      "output": "feat_digital",
+      "inputs": [
+        "clean_transactions",
+        "customers_pseudonymised",
+        "branches"
+      ],
+      "step": "build_behaviour_features",
+      "change": "digital share by region over the previous 28 days",
+      "rows": 1336,
+      "sha256": "f5a022b2249ce45eff2c9c1ba52e0c3ffb43bcf92b64cab6d6a1cda68387d15d"
+    },
+    {
+      "output": "segment_candidate",
+      "inputs": [
+        "clean_transactions",
+        "customers_pseudonymised",
+        "branches"
+      ],
+      "step": "build_behaviour_features",
+      "change": "grouped by region, area and usage; 2 groups under 10 customers removed",
+      "rows": 25,
+      "sha256": "f3abf2687d81c7239be079419cff0cefb7bf2de24c186d2996cc2e7356957cf5"
+    },
+    {
+      "output": "feat_cash",
+      "inputs": [
+        "clean_cash_flows"
+      ],
+      "step": "build_cash_features",
+      "change": "net flow, shortage-adjusted demand, lags and rolling means",
+      "rows": 9743,
+      "sha256": "19443dfdb67cb4cd1f12e5f1ec44b3f726ec086bb6272599f6d0994e4c0d9d0c"
+    },
+    {
+      "output": "cash_position_candidate",
+      "inputs": [
+        "feat_cash",
+        "clean_calendar",
+        "clean_mobile_money",
+        "feat_digital"
+      ],
+      "step": "integrate",
+      "change": "joined on date and region; row count unchanged",
+      "rows": 9743,
+      "sha256": "4b5bb32ed9c3c8eb263c876184c9832f3e61e2b228a1dd1d659f7bb90499c965"
+    },
+    {
+      "output": "fact_cash_position_daily",
+      "inputs": [
+        "cash_position_candidate"
+      ],
+      "step": "publish",
+      "change": "published after quality, bias and privacy checks",
+      "rows": 9743,
+      "sha256": "4b5bb32ed9c3c8eb263c876184c9832f3e61e2b228a1dd1d659f7bb90499c965"
+    }
+  ]
+}

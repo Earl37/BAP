@@ -1,0 +1,16 @@
+branch_id,branch_name,town,region,area_type,atm_count
+BR001,Kampala Central,Kampala,Central,urban,2
+BR002,Kira,Kampala,Central,urban,1
+BR003,Lugogo,Kampala,Central,urban,2
+BR004,Lubowa,Kampala,Central,urban,1
+BR005,Rubaga,Kampala,Central,urban,1
+BR006,Masaka,Masaka,Central,semi-urban,1
+BR007,Jinja,Jinja,Eastern,urban,1
+BR008,Mbale,Mbale,Eastern,semi-urban,1
+BR009,Gulu,Gulu,Northern,semi-urban,1
+BR010,Lira,Lira,Northern,semi-urban,1
+BR011,Arua,Arua,Northern,rural,1
+BR012,Hoima,Hoima,Western,rural,1
+BR013,Fort Portal,Fort Portal,Western,semi-urban,1
+BR014,Mbarara,Mbarara,Western,urban,1
+BR015,Kabale,Kabale,Western,rural,1

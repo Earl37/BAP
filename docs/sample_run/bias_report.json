@@ -1,0 +1,159 @@
+{
+  "representation": {
+    "gender": {
+      "n": 2993,
+      "p_value": 8.33e-42,
+      "groups": [
+        {
+          "group": "F",
+          "count": 1168,
+          "sample_share": 0.3902,
+          "benchmark_share": 0.514,
+          "ratio": 0.759,
+          "under_represented": true,
+          "suggested_weight": 1.317
+        },
+        {
+          "group": "M",
+          "count": 1825,
+          "sample_share": 0.6098,
+          "benchmark_share": 0.486,
+          "ratio": 1.255,
+          "under_represented": false,
+          "suggested_weight": 0.797
+        }
+      ],
+      "benchmark_source": "UBOS (2024), National Population and Housing Census 2024, Final Report: 23,591,128 of 45,905,417 people are female (all ages)",
+      "flagged": true
+    },
+    "age_band": {
+      "n": 2993,
+      "p_value": 6.65e-18,
+      "groups": [
+        {
+          "group": "18-30",
+          "count": 1470,
+          "sample_share": 0.4911,
+          "benchmark_share": 0.465,
+          "ratio": 1.056,
+          "under_represented": false,
+          "suggested_weight": 0.947
+        },
+        {
+          "group": "31-59",
+          "count": 1372,
+          "sample_share": 0.4584,
+          "benchmark_share": 0.436,
+          "ratio": 1.051,
+          "under_represented": false,
+          "suggested_weight": 0.951
+        },
+        {
+          "group": "60+",
+          "count": 151,
+          "sample_share": 0.0505,
+          "benchmark_share": 0.099,
+          "ratio": 0.51,
+          "under_represented": true,
+          "suggested_weight": 1.962
+        }
+      ],
+      "benchmark_source": "UBOS (2024), Final Report: adults 18-30 = 10,769,151; 60+ = 2,290,144; all adults = 23,154,716; 31-59 by subtraction",
+      "flagged": true
+    },
+    "region": {
+      "n": 2993,
+      "p_value": 7.72e-74,
+      "groups": [
+        {
+          "group": "Central",
+          "count": 1268,
+          "sample_share": 0.4237,
+          "benchmark_share": 0.283,
+          "ratio": 1.497,
+          "under_represented": false,
+          "suggested_weight": 0.668
+        },
+        {
+          "group": "Eastern",
+          "count": 610,
+          "sample_share": 0.2038,
+          "benchmark_share": 0.249,
+          "ratio": 0.819,
+          "under_represented": false,
+          "suggested_weight": 1.222
+        },
+        {
+          "group": "Northern",
+          "count": 385,
+          "sample_share": 0.1286,
+          "benchmark_share": 0.217,
+          "ratio": 0.593,
+          "under_represented": true,
+          "suggested_weight": 1.687
+        },
+        {
+          "group": "Western",
+          "count": 730,
+          "sample_share": 0.2439,
+          "benchmark_share": 0.251,
+          "ratio": 0.972,
+          "under_represented": false,
+          "suggested_weight": 1.029
+        }
+      ],
+      "benchmark_source": "UBOS 2024 preliminary sub-region totals as published by Daily Monitor, summed to four regions",
+      "flagged": true
+    }
+  },
+  "area_parity": {
+    "by_area": [
+      {
+        "area_type": "rural",
+        "location_days": 1815,
+        "completeness": 0.9515,
+        "shortage_rate": 0.0579,
+        "demand_adjusted_rate": 0.0479,
+        "availability": 0.9421
+      },
+      {
+        "area_type": "semi-urban",
+        "location_days": 3025,
+        "completeness": 0.9855,
+        "shortage_rate": 0.0165,
+        "demand_adjusted_rate": 0.0102,
+        "availability": 0.9835
+      },
+      {
+        "area_type": "urban",
+        "location_days": 4903,
+        "completeness": 0.9912,
+        "shortage_rate": 0.0082,
+        "demand_adjusted_rate": 0.0045,
+        "availability": 0.9918
+      }
+    ],
+    "checks": [
+      {
+        "check": "Rural/urban cash availability ratio (M12 KPI)",
+        "value": 0.95,
+        "rule": ">= 0.8",
+        "flagged": false
+      },
+      {
+        "check": "Rural/urban data completeness ratio",
+        "value": 0.96,
+        "rule": ">= 0.8",
+        "flagged": false
+      },
+      {
+        "check": "Rural/urban shortage rate ratio",
+        "value": 7.09,
+        "rule": "<= 1.25",
+        "flagged": true
+      }
+    ]
+  },
+  "representation_flagged": true,
+  "area_flagged": true
+}

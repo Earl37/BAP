@@ -2,6 +2,32 @@
 
 Business analytics project for bank cash demand forecasting, cash order optimisation and regulatory compliance.
 
+## Data pipeline
+
+An Airflow pipeline that ingests, pseudonymises, cleans, joins and checks daily branch cash data, then publishes a feed for forecasting and dashboards. **It runs on synthetic data only.**
+
+```bash
+docker build -t cat-pipeline .
+docker run --rm -e CAT_ENV=demo cat-pipeline
+```
+
+| Topic | Where |
+|---|---|
+| Design, orchestration, lineage, how to run | [docs/data_pipeline.md](docs/data_pipeline.md) |
+| Sources and output fields | [docs/data_dictionary.md](docs/data_dictionary.md) |
+| Personal data removal | [docs/data_anonymisation_plan.md](docs/data_anonymisation_plan.md) |
+| Access, retention, audit log | [docs/data_governance_framework.md](docs/data_governance_framework.md) |
+| Ethical AI Charter controls | [docs/ethical_ai_charter.md](docs/ethical_ai_charter.md) |
+| Results of a sample run | [docs/sample_run/](docs/sample_run/) |
+
+```text
+pipelines/airflow_dags/   nightly DAG
+src/data/                 ingestion, anonymisation, cleaning, validation, audit log
+src/fairness/             bias detection suite
+config/                   settings, access policy, privacy rules, reference data
+tests/                    41 tests
+```
+
 ## Project management
 
 - **Agile methodology:** [docs/agile-methodology.md](docs/agile-methodology.md) sets out the Scrum approach, sprints, feedback loops, how the plan adapts, the Definition of Done, the sprint plan and the full product backlog.

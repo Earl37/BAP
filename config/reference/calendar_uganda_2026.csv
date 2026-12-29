@@ -1,0 +1,22 @@
+start_date,end_date,event_type,event_name,scope
+2026-01-01,2026-01-01,public_holiday,New Year's Day,national
+2026-01-15,2026-01-15,public_holiday,General election,national
+2026-01-16,2026-01-16,public_holiday,General election,national
+2026-01-26,2026-01-26,public_holiday,NRM Liberation Day,national
+2026-02-16,2026-02-16,public_holiday,Archbishop Janani Luwum Day,national
+2026-03-08,2026-03-08,public_holiday,International Women's Day,national
+2026-03-20,2026-03-20,religious_festival,Eid al-Fitr,national
+2026-04-03,2026-04-03,religious_festival,Good Friday,national
+2026-04-06,2026-04-06,religious_festival,Easter Monday,national
+2026-05-01,2026-05-01,public_holiday,Labour Day,national
+2026-05-12,2026-05-12,public_holiday,Presidential inauguration,national
+2026-05-27,2026-05-27,religious_festival,Eid al-Adha,national
+2026-06-03,2026-06-03,religious_festival,Martyrs' Day,national
+2026-06-09,2026-06-09,public_holiday,National Heroes' Day,national
+2026-07-28,2026-07-28,public_holiday,Local elections,national
+2026-10-09,2026-10-09,public_holiday,Independence Day,national
+2026-12-25,2026-12-25,religious_festival,Christmas Day,national
+2026-12-26,2026-12-26,public_holiday,Boxing Day,national
+2026-02-02,2026-02-15,school_fees,Term I fees,national
+2026-05-18,2026-05-31,school_fees,Term II fees,national
+2026-09-07,2026-09-20,school_fees,Term III fees,national

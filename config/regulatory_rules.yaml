@@ -1,0 +1,7 @@
+# Data-protection duties the pipeline checks. Confirm wording with Compliance before use.
+# Source: Data Protection and Privacy Act (Uganda), as published by ULII.
+data_protection:
+  minimality: {section: 14, control: config/pii_rules.yaml}
+  retention: {section: 18, control: config/access_policy.yaml}
+  security: {section: 20, control: src/data/store.py}
+  breach_notice: {section: 23, control: docs/data_governance_framework.md}

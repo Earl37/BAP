@@ -1,0 +1,29 @@
+# One rule for every column of the raw customer extracts. A column with no rule stops the run.
+customers:
+  customer_id: pseudonymise     # HMAC-SHA-256 with a secret key
+  full_name: drop
+  national_id: drop
+  phone: drop
+  email: drop
+  home_address: drop
+  date_of_birth: audit_age_band # generalised, kept only in the restricted fairness set
+  gender: audit_only            # kept only in the restricted fairness set
+  home_branch_id: keep
+  opened_on: generalise_year
+transactions:
+  transaction_id: keep_for_dedup  # dropped after cleaning
+  customer_id: pseudonymise
+  account_no: drop
+  counterparty_phone: drop
+  narration: drop                 # free text can hold names and phone numbers
+  txn_timestamp: generalise_date
+  channel: keep
+  direction: keep
+  amount_ugx: keep
+# Names that may never appear in a published table.
+forbidden_columns: [customer_id, customer_key, full_name, national_id, phone, email, home_address,
+                    date_of_birth, gender, age_band, account_no, counterparty_phone, narration]
+patterns:
+  email: "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
+  ugandan_phone: "(?:\\+?256|\\b0)7\\d{8}\\b"
+  national_id: "\\bC[MF][0-9A-Z]{12}\\b"

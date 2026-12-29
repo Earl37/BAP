@@ -1,0 +1,126 @@
+{
+  "log_intact": true,
+  "message": "296 events verified",
+  "events_this_run": 296,
+  "by_role": [
+    {
+      "role": "svc_fairness",
+      "action": "read",
+      "classification": "confidential",
+      "outcome": "allowed",
+      "events": 1
+    },
+    {
+      "role": "svc_fairness",
+      "action": "read",
+      "classification": "restricted",
+      "outcome": "allowed",
+      "events": 1
+    },
+    {
+      "role": "svc_ingest",
+      "action": "read",
+      "classification": "restricted",
+      "outcome": "allowed",
+      "events": 4
+    },
+    {
+      "role": "svc_ingest",
+      "action": "write",
+      "classification": "confidential",
+      "outcome": "allowed",
+      "events": 2
+    },
+    {
+      "role": "svc_ingest",
+      "action": "write",
+      "classification": "restricted",
+      "outcome": "allowed",
+      "events": 2
+    },
+    {
+      "role": "svc_privacy",
+      "action": "read",
+      "classification": "confidential",
+      "outcome": "allowed",
+      "events": 2
+    },
+    {
+      "role": "svc_privacy",
+      "action": "read",
+      "classification": "internal",
+      "outcome": "allowed",
+      "events": 1
+    },
+    {
+      "role": "svc_privacy",
+      "action": "read",
+      "classification": "restricted",
+      "outcome": "allowed",
+      "events": 4
+    },
+    {
+      "role": "svc_privacy",
+      "action": "write",
+      "classification": "confidential",
+      "outcome": "allowed",
+      "events": 2
+    },
+    {
+      "role": "svc_privacy",
+      "action": "write",
+      "classification": "restricted",
+      "outcome": "allowed",
+      "events": 1
+    },
+    {
+      "role": "svc_quality",
+      "action": "read",
+      "classification": "confidential",
+      "outcome": "allowed",
+      "events": 4
+    },
+    {
+      "role": "svc_quality",
+      "action": "read",
+      "classification": "internal",
+      "outcome": "allowed",
+      "events": 2
+    },
+    {
+      "role": "svc_retention",
+      "action": "delete",
+      "classification": "restricted",
+      "outcome": "allowed",
+      "events": 243
+    },
+    {
+      "role": "svc_transform",
+      "action": "read",
+      "classification": "confidential",
+      "outcome": "allowed",
+      "events": 12
+    },
+    {
+      "role": "svc_transform",
+      "action": "read",
+      "classification": "internal",
+      "outcome": "allowed",
+      "events": 5
+    },
+    {
+      "role": "svc_transform",
+      "action": "write",
+      "classification": "confidential",
+      "outcome": "allowed",
+      "events": 9
+    },
+    {
+      "role": "svc_transform",
+      "action": "write",
+      "classification": "internal",
+      "outcome": "allowed",
+      "events": 1
+    }
+  ]
+}

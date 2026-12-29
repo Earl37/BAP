@@ -1,0 +1,10 @@
+{
+  "published": {
+    "fact_cash_position_daily": 9743,
+    "dim_location": 32,
+    "dim_calendar": 364
+  },
+  "held_for_compliance": [
+    "segment_cash_behaviour"
+  ]
+}

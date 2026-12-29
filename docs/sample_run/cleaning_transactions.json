@@ -1,0 +1,7 @@
+{
+  "rows_received": 48384,
+  "duplicates_removed": 384,
+  "rows_without_amount_or_date": 191,
+  "channel_unknown": 290,
+  "rows_out": 47809
+}

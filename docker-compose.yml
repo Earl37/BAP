@@ -1,0 +1,18 @@
+# Local demonstration on synthetic data. Not for production: "standalone" runs every
+# Airflow service in one container. Its admin password is printed in the logs.
+services:
+  airflow:
+    build: .
+    image: cat-pipeline
+    environment:
+      CAT_ENV: demo
+    command: bash -c "python -m src.data.generate_sample && airflow standalone"
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - cat_data:/opt/cat/data
+      - cat_logs:/opt/cat/logs
+      - cat_reports:/opt/cat/reports
+volumes:
+  cat_data:
+  cat_logs:
+  cat_reports:
