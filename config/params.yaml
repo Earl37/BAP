@@ -1,0 +1,36 @@
+# Pipeline settings. Change values here, not in the code.
+paths:
+  sources: data/external/source_systems   # drop folder that stands in for the bank's source systems
+  raw: data/raw
+  interim: data/interim
+  restricted: data/restricted
+  processed: data/processed
+  warehouse: data/processed/cat_warehouse.duckdb
+  audit_log: logs/privacy_audit.jsonl
+  reports: reports/runs
+
+sample_data:            # synthetic demonstration data only
+  seed: 6803
+  start_date: "2026-01-01"
+  end_date: "2026-11-30"
+  customers: 3000
+
+cleaning:
+  balance_tolerance_ugx: 1000
+  median_window_weeks: 8
+
+calendar:
+  payday_start_day: 25  # salaries are assumed to land from the 25th to the 2nd
+  payday_end_day: 2
+
+quality:
+  completeness_target: 0.98   # M12 KPI: data completeness
+
+privacy:
+  k_threshold: 10       # M12: segments have at least [10] customers
+  age_bands: [[18, 30], [31, 59], [60, 120]]
+
+fairness:
+  four_fifths: 0.80             # M12 KPI: rural/urban availability ratio of 0.80 or more
+  max_shortage_rate_ratio: 1.25
+  chi_square_alpha: 0.01

@@ -1,0 +1,12 @@
+# Reference shares used by src/fairness/representation.py.
+# National population, not the bank's customer base: a gap shows who is
+# missing from the data. It does not prove that the bank treats anyone unfairly.
+gender:
+  source: "UBOS (2024), National Population and Housing Census 2024, Final Report: 23,591,128 of 45,905,417 people are female (all ages)"
+  shares: {F: 0.514, M: 0.486}
+age_band:
+  source: "UBOS (2024), Final Report: adults 18-30 = 10,769,151; 60+ = 2,290,144; all adults = 23,154,716; 31-59 by subtraction"
+  shares: {"18-30": 0.465, "31-59": 0.436, "60+": 0.099}
+region:
+  source: "UBOS 2024 preliminary sub-region totals as published by Daily Monitor, summed to four regions"
+  shares: {Central: 0.283, Eastern: 0.249, Northern: 0.217, Western: 0.251}

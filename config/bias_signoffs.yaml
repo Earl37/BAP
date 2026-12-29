@@ -1,0 +1,6 @@
+# Compliance records a decision here, by pull request, before a flagged
+# customer-segment table can be published. Example:
+#   - run_date: "2026-11-30"
+#     approved_by: Head of Compliance
+#     reason: Reweighted sample accepted for a pilot campaign
+signoffs: []

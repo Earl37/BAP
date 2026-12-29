@@ -1,0 +1,31 @@
+# Role-based access. Anything not listed is refused, and the refusal is logged.
+approved_purposes: [cash_forecasting, cash_optimisation, regulatory_compliance, approved_marketing,
+                    data_quality, fairness_audit, privacy_protection]
+
+zones:            # retention_days: null means keep while the model using it is in service
+  source:     {classification: restricted,   retention_days: null}
+  raw_pii:    {classification: restricted,   retention_days: 90}    # [90] days: placeholder for bank policy
+  raw:        {classification: confidential, retention_days: 1825}  # [5] years
+  reference:  {classification: internal,     retention_days: null}
+  interim:    {classification: confidential, retention_days: 365}   # [1] year
+  pseudonymised: {classification: confidential, retention_days: 365}
+  fairness_restricted: {classification: restricted, retention_days: 365}
+  curated:    {classification: internal,     retention_days: null}
+audit_log_retention_days: 2555    # [7] years
+legal_holds: []                   # dataset names listed here are never deleted
+
+roles:
+  # Pipeline service identities: one per job, so no single job sees everything
+  svc_ingest:    {read: [source, reference], write: [raw, raw_pii], delete: []}
+  svc_privacy:   {read: [raw_pii, reference, interim], write: [pseudonymised, fairness_restricted], delete: []}
+  svc_transform: {read: [raw, reference, interim, pseudonymised], write: [interim, pseudonymised, curated], delete: []}
+  svc_quality:   {read: [raw, interim, curated, reference], write: [], delete: []}
+  svc_fairness:  {read: [interim, curated, fairness_restricted, reference], write: [], delete: []}
+  svc_retention: {read: [], write: [], delete: [raw, raw_pii, interim, pseudonymised, fairness_restricted]}
+  # People
+  data_analyst:   {read: [reference, interim, curated], write: [], delete: []}
+  branch_manager: {read: [curated], write: [], delete: [], row_filter: branch_id}
+  treasury:       {read: [curated], write: [], delete: []}
+  marketing:      {read: [curated], write: [], delete: [], only_datasets: [segment_cash_behaviour]}
+  compliance:     {read: [curated, fairness_restricted], write: [], delete: []}
+  internal_audit: {read: [curated], write: [], delete: []}

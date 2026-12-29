@@ -1,0 +1,9 @@
+# CAT data pipeline: pinned packages, Python 3.12.
+# Versions match Airflow 3.4.1's constraints file where it lists them.
+duckdb==2.0.1
+great-expectations==1.25.0
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==25.0.1
+PyYAML==6.0.4
+scipy==1.18.1

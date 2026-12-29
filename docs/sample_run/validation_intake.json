@@ -1,0 +1,443 @@
+{
+  "cash_flows": {
+    "suite": "intake_cash_flows",
+    "rows": 9819,
+    "checks": 10,
+    "passed": 10,
+    "critical_failures": 0,
+    "warnings": 0,
+    "results": [
+      {
+        "expectation": "expect_table_row_count_to_be_between",
+        "column": null,
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": 9819
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "location_id",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "business_date",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "opening_balance_ugx",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "deposits_ugx",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "withdrawals_ugx",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "replenishment_ugx",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "closing_balance_ugx",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "cash_out_flag",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "extracted_at",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      }
+    ]
+  },
+  "customers": {
+    "suite": "intake_customers",
+    "rows": 3000,
+    "checks": 6,
+    "passed": 6,
+    "critical_failures": 0,
+    "warnings": 0,
+    "results": [
+      {
+        "expectation": "expect_table_row_count_to_be_between",
+        "column": null,
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": 3000
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "customer_id",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "home_branch_id",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "opened_on",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "date_of_birth",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "gender",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      }
+    ]
+  },
+  "transactions": {
+    "suite": "intake_transactions",
+    "rows": 48384,
+    "checks": 7,
+    "passed": 7,
+    "critical_failures": 0,
+    "warnings": 0,
+    "results": [
+      {
+        "expectation": "expect_table_row_count_to_be_between",
+        "column": null,
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": 48384
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "transaction_id",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "customer_id",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "txn_timestamp",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "channel",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "direction",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "amount_ugx",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      }
+    ]
+  },
+  "mobile_money": {
+    "suite": "intake_mobile_money",
+    "rows": 1319,
+    "checks": 4,
+    "passed": 4,
+    "critical_failures": 0,
+    "warnings": 0,
+    "results": [
+      {
+        "expectation": "expect_table_row_count_to_be_between",
+        "column": null,
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": 1319
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "date",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "region",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_to_exist",
+        "column": "txn_value_ugx",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": null
+      }
+    ]
+  },
+  "cash_flows_quality": {
+    "suite": "raw_cash_quality",
+    "rows": 9819,
+    "checks": 14,
+    "passed": 7,
+    "critical_failures": 0,
+    "warnings": 7,
+    "results": [
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "business_date",
+        "severity": "warning",
+        "passed": true,
+        "failing_rows": 0,
+        "failing_percent": 0.0,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_in_set",
+        "column": "location_id",
+        "severity": "warning",
+        "passed": false,
+        "failing_rows": 121,
+        "failing_percent": 1.232,
+        "observed": null
+      },
+      {
+        "expectation": "expect_compound_columns_to_be_unique",
+        "column": [
+          "location_id",
+          "business_date"
+        ],
+        "severity": "warning",
+        "passed": false,
+        "failing_rows": 234,
+        "failing_percent": 2.383,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "opening_balance_ugx",
+        "severity": "warning",
+        "passed": true,
+        "failing_rows": 0,
+        "failing_percent": 0.0,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "opening_balance_ugx",
+        "severity": "warning",
+        "passed": true,
+        "failing_rows": 0,
+        "failing_percent": 0.0,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "deposits_ugx",
+        "severity": "warning",
+        "passed": false,
+        "failing_rows": 70,
+        "failing_percent": 0.713,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "deposits_ugx",
+        "severity": "warning",
+        "passed": true,
+        "failing_rows": 0,
+        "failing_percent": 0.0,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "withdrawals_ugx",
+        "severity": "warning",
+        "passed": false,
+        "failing_rows": 62,
+        "failing_percent": 0.631,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "withdrawals_ugx",
+        "severity": "warning",
+        "passed": false,
+        "failing_rows": 34,
+        "failing_percent": 0.348,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "replenishment_ugx",
+        "severity": "warning",
+        "passed": true,
+        "failing_rows": 0,
+        "failing_percent": 0.0,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "replenishment_ugx",
+        "severity": "warning",
+        "passed": true,
+        "failing_rows": 0,
+        "failing_percent": 0.0,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_values_to_not_be_null",
+        "column": "closing_balance_ugx",
+        "severity": "warning",
+        "passed": false,
+        "failing_rows": 74,
+        "failing_percent": 0.754,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "closing_balance_ugx",
+        "severity": "warning",
+        "passed": true,
+        "failing_rows": 0,
+        "failing_percent": 0.0,
+        "observed": null
+      },
+      {
+        "expectation": "expect_column_values_to_be_between",
+        "column": "balance_gap_ugx",
+        "severity": "warning",
+        "passed": false,
+        "failing_rows": 68,
+        "failing_percent": 0.707,
+        "observed": null
+      }
+    ]
+  },
+  "cash_flows_freshness": {
+    "suite": "cash_flows_freshness",
+    "rows": 9819,
+    "checks": 1,
+    "passed": 1,
+    "critical_failures": 0,
+    "warnings": 0,
+    "results": [
+      {
+        "expectation": "expect_column_max_to_be_between",
+        "column": "business_date",
+        "severity": "critical",
+        "passed": true,
+        "failing_rows": null,
+        "failing_percent": null,
+        "observed": "2026-11-30T00:00:00"
+      }
+    ]
+  }
+}

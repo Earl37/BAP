@@ -1,0 +1,14 @@
+{
+  "rows_received": 9819,
+  "rows_quarantined": 6,
+  "duplicates_removed": 116,
+  "missing_returns": 46,
+  "repairs": {
+    "none": 9430,
+    "filled_from_balance": 198,
+    "corrected_from_balance": 69,
+    "estimated": 46
+  },
+  "rows_out": 9743,
+  "completeness": 0.982
+}
